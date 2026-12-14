@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Hassan - مساعدك الذكي في كل وقت</title>
+​<style>
+body { padding-bottom: 80px; }
+</style>>
+<style>
+body { padding-bottom: 80px; }
+</style>
+
+    <!-- خطوط Cairo و Tajawal للغة العربية و Fira Code للأكواد -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        cyberDark: '#020817',
+                        cyberNavy: '#061229',
+                        neonCyan: '#00f0ff',
+                        neonBlue: '#0088ff',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- مكتبة Marked لتحويل نصوص Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- مكتبة Highlight.js لتلوين الأكواد -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0077ff;
+            --glass-bg: rgba(4, 16, 38, 0.68);
+        }
+
+        html, body {
+            background-color: #020817;
+            color: #f0f9ff;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* السماح بتحديد النصوص داخل المحادثة ومربع الإدخال */
+        #chatMessages, textarea, input[type="text"] {
+            user-select: text;
+        }
+
+        /* تخصيص شريط التمرير النيوني */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(2, 8, 23, 0.55);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.35);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.7);
+        }
+
+        /* إطارات وتوهج النيون السماوي */
+        .neon-capsule {
+            background: linear-gradient(180deg, rgba(6, 22, 52, 0.85) 0%, rgba(2, 10, 26, 0.94) 100%);
+            border: 1.5px solid rgba(0, 240, 255, 0.75);
+            box-shadow:
+                0 0 18px rgba(0, 240, 255, 0.3),
+                inset 0 0 14px rgba(0, 140, 255, 0.22);
+            backdrop-filter: blur(16px);
+        }
+
+        .neon-card {
+            background: linear-gradient(145deg, rgba(6, 24, 58, 0.72) 0%, rgba(2, 11, 28, 0.86) 100%);
+            border: 1.5px solid rgba(0, 240, 255, 0.6);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.55),
+                0 0 22px rgba(0, 240, 255, 0.2),
+                inset 0 0 20px rgba(0, 170, 255, 0.14);
+            backdrop-filter: blur(14px);
+        }
+
+        .neon-pill-badge {
+            background: linear-gradient(90deg, rgba(4, 18, 44, 0.88) 0%, rgba(8, 34, 78, 0.78) 100%);
+            border: 1.5px solid rgba(0, 240, 255, 0.65);
+            box-shadow:
+                0 0 14px rgba(0, 240, 255, 0.24),
+                inset 0 0 10px rgba(0, 240, 255, 0.12);
+            backdrop-filter: blur(12px);
+            transition: all 0.25s ease;
+        }
+
+        .neon-pill-badge:hover {
+            border-color: #ffffff;
+            box-shadow:
+                0 0 22px rgba(0, 240, 255, 0.55),
+                inset 0 0 14px rgba(0, 240, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .neon-text-glow {
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.7), 0 0 26px rgba(0, 136, 255, 0.4);
+        }
+
+        .neon-icon-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.8));
+        }
+
+        /* زر الميكروفون الدائري المتوهج */
+        .mic-orb-btn {
+            background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 55%, #0369a1 100%);
+            border: 2px solid #a5f3fc;
+            box-shadow:
+                0 0 20px rgba(0, 240, 255, 0.8),
+                0 0 42px rgba(0, 136, 255, 0.5),
+                inset 0 0 12px rgba(255, 255, 255, 0.55);
+            transition: all 0.25s ease;
+        }
+        .mic-orb-btn:hover {
+            transform: scale(1.06);
+            box-shadow:
+                0 0 28px rgba(0, 240, 255, 1),
+                0 0 55px rgba(0, 170, 255, 0.75),
+                inset 0 0 16px rgba(255, 255, 255, 0.85);
+        }
+
+        /* أقواس موجات الصوت حول الميكروفون */
+        .wave-arc {
+            animation: arcPulse 2s infinite ease-in-out;
+        }
+        .wave-arc-2 {
+            animation: arcPulse 2s infinite ease-in-out 0.4s;
+        }
+        @keyframes arcPulse {
+            0%, 100% { opacity: 0.35; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+
+        /* شريط الإعلانات المتحرك (Marquee) بتحريك آمن للاتجاه العربي RTL */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+        .marquee-content {
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+            animation: tickerMoveRTL 24s linear infinite;
+            will-change: transform;
+        }
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        @keyframes tickerMoveRTL {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+
+        /* حركة طفو خفيفة للإطار المركزي */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* موجات الصوت داخل نافذة التحدث الصوتي */
+        .voice-bar {
+            width: 6px;
+            height: 18px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #0088ff, #00f0ff, #ffffff);
+            box-shadow: 0 0 12px #00f0ff;
+        }
+        .voice-listening .voice-bar {
+            animation: voiceEqualizer 0.85s ease-in-out infinite;
+        }
+        .voice-listening .voice-bar:nth-child(1) { animation-delay: 0.1s; }
+        .voice-listening .voice-bar:nth-child(2) { animation-delay: 0.3s; }
+        .voice-listening .voice-bar:nth-child(3) { animation-delay: 0.0s; }
+        .voice-listening .voice-bar:nth-child(4) { animation-delay: 0.4s; }
+        .voice-listening .voice-bar:nth-child(5) { animation-delay: 0.2s; }
+        .voice-listening .voice-bar:nth-child(6) { animation-delay: 0.35s; }
+        .voice-listening .voice-bar:nth-child(7) { animation-delay: 0.15s; }
+
+        @keyframes voiceEqualizer {
+            0%, 100% { height: 16px; }
+            50% { height: 64px; }
+        }
+
+        /* تنسيق نصوص Markdown والأكواد */
+        .markdown-body p { margin-bottom: 0.7rem; line-height: 1.75; }
+        .markdown-body p:last-child { margin-bottom: 0; }
+        .markdown-body ul { list-style-type: disc; padding-right: 1.4rem; margin-bottom: 0.7rem; }
+        .markdown-body ol { list-style-type: decimal; padding-right: 1.4rem; margin-bottom: 0.7rem; }
+        .markdown-body strong { color: #38bdf8; font-weight: 700; }
+        .markdown-body code:not(pre code) {
+            background: rgba(0, 240, 255, 0.15);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: #67e8f9;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.375rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85em;
+            direction: ltr;
+            display: inline-block;
+        }
+        .code-wrapper {
+            direction: ltr;
+            text-align: left;
+            margin: 0.8rem 0;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            background: rgba(2, 8, 23, 0.94);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+        }
+        .code-wrapper pre {
+            margin: 0;
+            padding: 0.9rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* نقاط الكتابة */
+        .typing-dot { animation: dotPulse 1.4s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes dotPulse {
+            0%, 80%, 100% { transform: scale(0.3); opacity: 0.3; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-dvh w-full flex flex-col justify-between relative">
+
+    <!-- ===================================================================== -->
+    <!-- الطبقة الخلفية: خلفية مستقبلية داكنة مع شبكة وتوهج وجزيئات هولوجرامية -->
+    <!-- ===================================================================== -->
+    <div id="cyberBackdrop" class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#020817]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,240,255,0.16)_0%,rgba(2,8,23,0.94)_72%)]"></div>
+        <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(0, 240, 255, 0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.25) 1px, transparent 1px); background-size: 46px 46px;"></div>
+        <canvas id="hudCanvas" class="w-full h-full opacity-80"></canvas>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. شريط الإعلانات المتحرك في أعلى الصفحة (Top Neon Marquee
+    <!-- ===================================================================== -->
+  
+
+            <!-- الجانب الأيمن في RTL: أسهم >> وأيقونة الروبوت الصغير المتوهج -->
+     
+
+
+            <div class="marquee-wrapper flex-1 min-w-0 text-xs sm:text-base font-bold text-white">
+                <div class="marquee-content gap-8 sm:gap-12">
+                    <span class="flex items-center gap-2">
+                        <span class="text-cyan-200 neon-text-glow">اهلا بك بموقع Mr.hassan الذكي أنا هنا لمساعدتك</span>
+                    </span>
+                    <span class="text-cyan-400">|</span>
+                    <span class="flex items-center gap-2">
+                        <span>اهلا بك بموقع <span class="text-cyan-300 neon-text-glow">Mr.hassan</span> الذكي أنا هنا لمساعدتك</span>
+                    </span>
+                    <span class="text-cyan-400">|</span>
+                    <span class="flex items-center gap-2">
+                        <span class="text-cyan-200 neon-text-glow">اهلا بك بموقع Mr.hassan الذكي أنا هنا لمساعدتك</span>
+                    </span>
+                    <span class="text-cyan-400">|</span>
+                    <span class="flex items-center gap-2">
+                        <span>اهلا بك بموقع <span class="text-cyan-300 neon-text-glow">Mr.hassan</span> الذكي أنا هنا لمساعدتك</span>
+                    </span>
+                    <span class="text-cyan-400">|</span>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر في RTL: زر العودة للرئيسية (عند وجود محادثة) + أيقونة البوق + أسهم << -->
+       
+
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. المنطقة الوسطى: شاشة الترحيب العائمة أو سجل المحادثة النشط           -->
+    <!-- ===================================================================== -->
+    <main class="relative z-20 flex-1 flex flex-col justify-center py-3">
+
+        <!-- أ) شاشة الترحيب العائمة (Hero HUD Panels) -->
+        <div id="heroHudOverlay" class="w-full max-w-6xl mx-auto px-3 sm:px-8 flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-6 transition-all duration-500">
+
+            <!-- الجانب الأيمن في RTL: الشارات الثلاث المتراصة -->
+            <div class="w-full lg:w-auto flex flex-wrap sm:flex-nowrap lg:flex-col justify-center gap-2 sm:gap-4 order-2 lg:order-1 z-20">
+
+                <!-- شارة 1 -->
+                <button type="button" onclick="sendQuickPrompt('ما هي أبرز قدرات الذكاء الاصطناعي المتطور لديك وكيف يمكنك مساعدتي؟')" class="neon-pill-badge rounded-full px-3.5 py-2 sm:px-5 sm:py-3 flex items-center gap-2.5 sm:gap-3.5 text-right flex-1 sm:flex-initial justify-center sm:justify-start">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="brain-circuit" class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-300 neon-icon-glow"></i>
+                    </div>
+                    <span class="text-xs sm:text-base font-bold text-white leading-tight">ذكاء اصطناعي<br class="hidden lg:inline"> متطور</span>
+                </button>
+
+                <!-- شارة 2 -->
+                <button type="button" onclick="sendQuickPrompt('أعطني 5 أفكار إبداعية لمشروع تقني ناجح في عام 2026.')" class="neon-pill-badge rounded-full px-3.5 py-2 sm:px
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-300 neon-icon-glow"></i>
+                    </div>
+                    <span class="text-xs sm:text-base font-bold text-white leading-tight">إجابات فورية<br class="hidden lg:inline"> ودقيقة</span>
+                </button>
+
+                <!-- شارة 3 -->
+                <button type="button" onclick="sendQuickPrompt('كيف تحافظ على خصوصية وأمان المحادثات والبيانات؟')" class="neon-pill-badge rounded-full px-3.5 py-2 sm:px-5 sm:py-3 flex items-center gap-2.5 sm:gap-3.5 text-right flex-1 sm:flex-initial justify-center sm:justify-start">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-300 neon-icon-glow"></i>
+                    </div>
+                    <span class="text-xs sm:text-base font-bold text-white leading-tight">آمن وموثوق</span>
+                </button>
+
+            </div>
+
+            <!-- المنتصف: المربع التقني المتوهج الذي يحتوي على صورة الروبوت الذكي -->
+            <div class="flex items-center justify-center order-1 lg:order-2 z-20">
+                <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-76 lg:h-76 rounded-3xl p-1.5 neon-card animate-float group">
+                    <!-- زوايا تقنية متوهجة (HUD Corners) -->
+                    <span class="absolute -top-1.5 -right-1.5 w-6 h-6 border-t-[3px] border-r-[3px] border-cyan-300 rounded-tr-xl pointer-events-none shadow-[0_0_10px_#00f0ff]"></span>
+                    <span class="absolute -top-1.5 -left-1.5 w-6 h-6 border-t-[3px] border-l-[3px] border-cyan-300 rounded-tl-xl pointer-events-none shadow-[0_0_10px_#00f0ff]"></span>
+                    <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 border-b-[3px] border-r-[3px] border-cyan-300 rounded-br-xl pointer-events-none shadow-[0_0_10px_#00f0ff]"></span>
+                    <span class="absolute -bottom-1.5 -left-1.5 w-6 h-6 border-b-[3px] border-l-[3px] border-cyan-300 rounded-bl-xl pointer-events-none shadow-[0_0_10px_#00f0ff]"></span>
+
+                    <!-- مدخل اختيار صورة الروبوت من الجهاز -->
+                    <input type="file" id="robotAvatarInput" accept="image/*" class="hidden" onchange="onRobotAvatarSelected(event)">
+
+                    <!-- حاوية الصورة المربعة -->
+                    <div onclick="document.getElementById('robotAvatarInput').click()" class="w-full h-full rounded-2xl overflow-hidden relative border border-cyan-400/50 bg-[#030e24] cursor-pointer">
+
+                        <!-- الصورة المرفوعة من المستخدم -->
+                        <img
+                            id="customRobotImg"
+                            src=""
+                            alt="صورة الروبوت Mr. Hassan"
+                            class="hidden w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        />
+
+                        <!-- الرسم الافتراضي عالي الدقة للروبوت المستقبلي بنظارات ودرع نيون أزرق -->
+                        <div id="defaultRobotSvg" class="w-full h-full relative flex items-center justify-center bg-[radial-gradient(circle_at_50%_35%,#0b2b5e_0%,#030d21_75%)] transition-transform duration-500 group-hover:scale-105">
+                            <svg viewBox="0 0 400 400" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="armorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="45%" stop-color="#cbd5e1"/>
+                                        <stop offset="100%" stop-color="#475569"/>
+                                    </linearGradient>
+                                    <linearGradient id="darkMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#1e293b"/>
+                                        <stop offset="100%" stop-color="#020617"/>
+                                    </linearGradient>
+                                    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#e2e8f0"/>
+                                        <stop offset="50%" stop-color="#f8fafc"/>
+                                        <stop offset="100%" stop-color="#cbd5e1"/>
+                                    </linearGradient>
+                                    <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                        <feGaussianBlur stdDeviation="5" result="blur"/>
+                                        <feMerge>
+                                            <feMergeNode in="blur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- عناصر هولوجرام خلفية -->
+                                <circle cx="72" cy="145" r="42" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+                                <ellipse cx="72" cy="145" rx="22" ry="42" stroke="#00f0ff" stroke-width="1" stroke-opacity="0.3"/>
+                                <line x1="30" y1="145" x2="114" y2="145" stroke="#00f0ff" stroke-width="1" stroke-opacity="0.3"/>
+                                <line x1="340" y1="50" x2="340" y2="210" stroke="#00f0ff" stroke-width="3" stroke-opacity="0.45" filter="url(#cyanGlow)"/>
+
+                                <!-- درع الكتفين والصدر المستقبلي -->
+                                <path d="M45 395 L68 275 L135 245 L200 265 L265 245 L332 275 L355 395 Z" fill="url(#armorGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+                                <path d="M115 255 L155 395 L245 395 L285 255 L200 280 Z" fill="url(#darkMetal)"/>
+
+                                <!-- خطوط إضاءة النيون على الكتفين والدرع -->
+                                <path d="M78 295 L125 275" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" filter="url(#cyanGlow)"/>
+                                <path d="M322 295 L275 275" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" filter="url(#cyanGlow)"/>
+                                <path d="M105 340 L145 355" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" filter="url(#cyanGlow)"/>
+                                <path d="M295 340 L255 355" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" filter="url(#cyanGlow)"/>
+
+                                <!-- مفاعل الطاقة الدائري في منتصف الصدر -->
+                                <circle cx="200" cy="332" r="30" fill="#020817" stroke="#00f0ff" stroke-width="3.5" filter="url(#cyanGlow)"/>
+                                <circle cx="200" cy="332" r="19" fill="#0284c7" stroke="#a5f3fc" stroke-width="2.5" filter="url(#cyanGlow)"/>
+                                <circle cx="200" cy="332" r="8" fill="#e0f2fe"/>
+
+                                <!-- الرقبة الميكانيكية -->
+                                <path d="M166 205 L160 258 L240 258 L234 205 Z" fill="url(#darkMetal)"/>
+                                <line x1="176" y1="215" x2="173" y2="250" stroke="#00f0ff" stroke-width="2.5" filter="url(#cyanGlow)"/>
+                                <line x1="224" y1="215" x2="227" y2="250" stroke="#00f0ff" stroke-width="2.5" filter="url(#cyanGlow)"/>
+
+                                <!-- سماعات الأذن الإلكترونية الجانبية -->
+                                <rect x="128" y="122" width="16" height="44" rx="8" fill="#0f172a" stroke="#00f0ff" stroke-width="2.5" filter="url(#cyanGlow)"/>
+                                <circle cx="136" cy="144" r="6" fill="#00f0ff"/>
+                                <rect x="256" y="122" width="16" height="44" rx="8" fill="#0f172a" stroke="#00f0ff" stroke-width="2.5" filter="url(#cyanGlow)"/>
+                                <circle cx="264" cy="144" r="6" fill="#00f0ff"/>
+
+                                <!-- الرأس والوجه السايبورغ -->
+                                <path d="M142 105 C142 62, 258 62, 258 105 L254 168 C254 198, 224 218, 200 218 C176 218, 146 198, 146 168 Z" fill="url(#skinGrad)" stroke="#94a3b8" stroke-width="1.5"/>
+
+                                <!-- خطوط التقسيم السيبرانية على الوجه والجبهة -->
+                                <path d="M172 74 L178 105 M228 74 L222 105" stroke="#334155" stroke-width="1.5"/>
+                                <path d="M148 158 L163 168 L163 190 M252 158 L237 168 L237 190" stroke="#334155" stroke-width="1.5"/>
+                                <rect x="194" y="84" width="12" height="20" rx="3" fill="#020817" stroke="#00f0ff" stroke-width="2" filter="url(#cyanGlow)"/>
+                                <rect x="197" y="88" width="6" height="12" rx="1" fill="#7dd3fc"/>
+
+                                <!-- الشعر العصري الداكن -->
+                                <path d="M140 108 C136 65, 165 44, 200 44 C235 44, 264 65, 260 108 C252 84, 234 74, 200 74 C166 74, 148 84, 140 108 Z" fill="#0f172a"/>
+                                <path d="M155 56 L165 40 L178 52 L192 36 L205 50 L220 38 L232 54 L245 45 L248 64" stroke="#1e293b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                                <!-- اللحية والشارب الأنيق -->
+                                <path d="M154 166 C156 198, 178 216, 200 216 C222 216, 244 198, 246 166 L236 174 C232 194, 216 202, 200 202 C184 202, 168 194, 164 174 Z" fill="#0f172a"/>
+                                <path d="M182 182 Q200 175 218 182" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M190 190 Q200 194 210 190" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- الحواجب والعيون المتوهجة بالنيون الأزرق -->
+                                <path d="M162 122 Q176 118 189 124" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M238 122 Q224 118 211 124" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+
+                                <ellipse cx="176" cy="133" rx="9" ry="5" fill="#020817"/>
+                                <circle cx="176" cy="133" r="4" fill="#00f0ff" filter="url(#cyanGlow)"/>
+                                <circle cx="177" cy="132" r="1.5" fill="#ffffff"/>
+
+                                <ellipse cx="224" cy="133" rx="9" ry="5" fill="#020817"/>
+                                <circle cx="224" cy="133" r="4" fill="#00f0ff" filter="url(#cyanGlow)"/>
+                                <circle cx="225" cy="132" r="1.5" fill="#ffffff"/>
+
+                                <!-- النظارات العصرية السوداء -->
+                                <rect x="155" y="121" width="39" height="23" rx="5" fill="#00f0ff" fill-opacity="0.08" stroke="#0f172a" stroke-width="3.5"/>
+                                <rect x="206" y="121" width="39" height="23" rx="5" fill="#00f0ff" fill-opacity="0.08" stroke="#0f172a" stroke-width="3.5"/>
+                                <line x1="194" y1="130" x2="206" y2="130" stroke="#0f172a" stroke-width="3.5"/>
+                                <line x1="144" y1="128" x2="155" y2="128" stroke="#0f172a" stroke-width="3"/>
+                                <line x1="245" y1="128" x2="256" y2="128" stroke="#0f172a" stroke-width="3"/>
+                            </svg>
+                        </div>
+
+                        <!-- أزرار التحكم بالصورة في أعلى المربع -->
+                        <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5 z-20">
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); document.getElementById('robotAvatarInput').click()"
+                                class="bg-[#020817]/85 hover:bg-cyan-500/30 backdrop-blur-md border border-cyan-400/70 rounded-full px-2.5 py-1 flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-cyan-200 shadow-[0_0_12px_rgba(0,240,255,0.4)] transition-all"
+                                title="رفع أو تغيير صورة الروبوت من جهازك"
+                            >
+                                <i data-lucide="camera" class="w-3.5 h-3.5 text-cyan-300"></i>
+                                <span>تغيير / رفع صورة</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="resetRobotAvatarBtn"
+                                onclick="event.stopPropagation(); resetRobotAvatar()"
+                                class="hidden w-7 h-7 rounded-full bg-red-500/85 hover:bg-red-500 border border-red-300/60 text-white flex items-center justify-center shadow-md transition-all"
+                                title="العودة للصورة الافتراضية"
+                            >
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <!-- شريط حالة متصل أسفل المربع -->
+                        <div class="absolute bottom-2.5 inset-x-3 bg-[#020817]/85 backdrop-blur-md border border-cyan-400/60 rounded-full px-3 py-1 flex items-center justify-center gap-2 z-20">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="text-[11px] sm:text-xs font-bold text-cyan-200 tracking-wide">متصل الآن</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر في RTL: البطاقة الزجاجية الرئيسية مع شريحة AI المتوهجة -->
+            <div class="w-full max-w-[340px] order-3 flex flex-col items-center z-20">
+
+                <!-- أيقونة شريحة AI مع خطوط الدوائر الإلكترونية المتوهجة -->
+                <div class="relative -mb-6 z-10 flex items-center justify-center">
+                    <svg width="170" height="76" viewBox="0 0 170 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="neon-icon-glow">
+                        <path d="M12 24 H48 M22 38 H48 M12 52 H48" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="10" cy="24" r="3" fill="#00f0ff"/>
+                        <circle cx="20" cy="38" r="3" fill="#00f0ff"/>
+                        <circle cx="10" cy="52" r="3" fill="#00f0ff"/>
+
+                        <path d="M122 24 H158 M122 38 H148 M122 52 H158" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="160" cy="24" r="3" fill="#00f0ff"/>
+                        <circle cx="150" cy="38" r="3" fill="#00f0ff"/>
+                        <circle cx="160" cy="52" r="3" fill="#00f0ff"/>
+
+                        <rect x="52" y="10" width="66" height="56" rx="12" fill="#041533" stroke="#00f0ff" stroke-width="2.5"/>
+                        <rect x="59" y="17" width="52" height="42" rx="7" fill="#082454" stroke="#7dd3fc" stroke-width="1"/>
+                        <text x="85" y="46" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-weight="900" font-size="24" letter-spacing="1">AI</text>
+                    </svg>
+                </div>
+
+                <!-- جسم البطاقة الزجاجية المضيئة -->
+                <div class="neon-card rounded-3xl pt-9 pb-5 px-5 sm:px-6 text-center w-full relative overflow-hidden">
+                    <div class="absolute bottom-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_15px_#00f0ff]"></div>
+
+                    <h1 class="text-lg sm:text-xl font-extrabold text-white mb-1 leading-snug">
+                        مرحباً بك في موقع
+                    </h1>
+                    <h2 class="text-2xl sm:text-3xl font-black text-cyan-300 neon-text-glow mb-2.5" dir="ltr">
+                        Mr. Hassan
+                    </h2>
+                    <p class="text-sm text-slate-200 font-medium leading-relaxed mb-4">
+                        اسألني أي شيء ..<br>
+                        وسأكون دائماً معك
+                    </p>
+
+                    <div class="flex flex-wrap justify-center gap-2 pt-1">
+                        <button type="button" onclick="sendQuickPrompt('مرحباً! عرفني بنفسك وبماذا يمكنك مساعدتي؟')" class="text-xs bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 px-3 py-1.5 rounded-full transition-all">
+                            👋 ابدأ التعارف
+                        </button>
+                        <button type="button" onclick="document.getElementById('imageInput').click()" class="text-xs bg-blue-500/15 hover:bg-blue-500/30 border border-blue-400/50 text-cyan-200 px-3 py-1.5 rounded-full transition-all">
+                            🖼️ حلل صورة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ب) حاوية رسائل المحادثة النشطة -->
+        <div id="activeChatWrapper" class="hidden w-full max-h-[62dvh] overflow-y-auto px-3 sm:px-6 py-2 scroll-smooth">
+            <div id="chatMessages" class="max-w-4xl mx-auto space-y-5 pb-2"></div>
+        </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 3. شريط المحادثة السفلي المتوهج (يمين: صوت | وسط: كتابة | يسار: صورة)   -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-30 pb-3 sm:pb-5 pt-2 px-3 sm:px-6 shrink-0">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- معاينة الصورة المرفقة قبل الإرسال -->
+            <div id="imagePreviewBar" class="hidden mb-2.5 px-1">
+                <div class="inline-flex items-center gap-3 neon-card rounded-2xl p-2 pr-3">
+                    <img id="previewImgTag" src="" alt="معاينة الصورة" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-cyan-400">
+                    <div class="text-xs pl-3">
+                        <p id="previewImgName" class="font-bold text-cyan-200 truncate max-w-[160px] sm:max-w-[220px]">صورة جاهزة</p>
+                        <p class="text-slate-300 mt-0.5">اكتب سؤالك عنها أو اضغط إرسال</p>
+                    </div>
+                    <button type="button" onclick="clearImage()" class="w-7 h-7 rounded-full bg-red-500/80 hover:bg-red-500 text-white flex items-center justify-center transition-transform hover:scale-110" title="إلغاء الصورة">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الكبسولة السفلية المتوهجة الرئيسية -->
+            <div class="neon-capsule rounded-[26px] sm:rounded-full p-2 sm:px-4 sm:py-2.5 flex items-center gap-2 sm:gap-4">
+
+                <!-- أقصى اليمين (في RTL): زر الميكروفون الدائري مع أقواس موجات الصوت -->
+                <div class="flex items-center gap-1 shrink-0">
+                    <svg class="w-4 h-9 sm:w-5 sm:h-11 text-cyan-300 wave-arc hidden sm:block" viewBox="0 0 20 44" fill="none">
+                        <path d="M6 6 C14 14, 14 30, 6 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M12 12 C17 17, 17 27, 12 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+
+                    <button
+                        type="button"
+                        onclick="openVoiceMode()"
+                        class="mic-orb-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white relative shrink-0"
+                        title="التحدث الصوتي المباشر"
+                        aria-label="زر التحدث الصوتي"
+                    >
+                        <i data-lucide="mic" class="w-5 h-5 sm:w-6 sm:h-6 drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]"></i>
+                    </button>
+
+                    <svg class="w-4 h-9 sm:w-5 sm:h-11 text-cyan-300 wave-arc-2 hidden sm:block" viewBox="0 0 20 44" fill="none">
+                        <path d="M14 6 C6 14, 6 30, 14 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M8 12 C3 17, 3 27, 8 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                </div>
+
+                <!-- المنتصف: مستطيل المحادثة الكتابية -->
+                <form id="chatForm" onsubmit="submitMessage(event)" class="flex-1 min-w-0 flex items-center bg-[#030d21]/90 border border-cyan-400/60 focus-within:border-cyan-300 focus-within:shadow-[0_0_18px_rgba(0,240,255,0.35)] rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 transition-all">
+                    <textarea
+                        id="messageInput"
+                        rows="1"
+                        placeholder="اكتب رسالتك هنا ..."
+                        class="w-full max-h-28 bg-transparent text-white placeholder-slate-400 text-sm sm:text-base resize-none focus:outline-none leading-relaxed py-1"
+                        oninput="onTextareaInput()"
+                        onkeydown="onTextareaKeydown(event)"
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        id="sendBtn"
+                        disabled
+                        class="mr-2 p-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800/80 text-slate-950 disabled:text-slate-500 font-bold transition-all shrink-0 shadow-[0_0_12px_rgba(0,240,255,0.5)] disabled:shadow-none"
+                        title="إرسال الرسالة"
+                    >
+                        <i data-lucide="send-horizontal" class="w-5 h-5 rotate-180"></i>
+                    </button>
+                </form>
+
+                <!-- أقصى اليسار (في RTL): زر إرسال صورة -->
+                <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="onImageSelected(event)">
+                <button
+                    type="button"
+                    onclick="document.getElementById('imageInput').click()"
+                    class="w-14 h-12 sm:w-20 sm:h-15 rounded-2xl bg-[#041430]/90 hover:bg-cyan-950/80 border-[1.5px] border-cyan-400/80 hover:border-cyan-300 shadow-[0_0_14px_rgba(0,240,255,0.25)] hover:shadow-[0_0_22px_rgba(0,240,255,0.55)] flex flex-col items-center justify-center gap-0.5 text-white shrink-0 transition-all active:scale-95"
+                    title="إرفاق وإرسال صورة"
+                >
+                    <i data-lucide="image" class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-300 neon-icon-glow"></i>
+                    <span class="text-[10px] sm:text-xs font-bold text-cyan-100 leading-none mt-0.5">إرسال صورة</span>
+                </button>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 4. نافذة المحادثة الصوتية التفاعلية (Voice Conversation HUD)           -->
+    <!-- ===================================================================== -->
+    <div id="voiceOverlay" class="fixed inset-0 z-50 bg-[#020817]/92 backdrop-blur-2xl hidden flex-col items-center justify-between p-6 text-white">
+
+        <!-- رأس نافذة الصوت -->
+        <div class="w-full max-w-xl flex items-center justify-between">
+            <div class="neon-pill-badge px-4 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold text-cyan-200">
+                <span id="voiceDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+                <span id="voiceBadgeText">وضع التحدث الصوتي النشط</span>
+            </div>
+            <button type="button" onclick="closeVoiceMode()" class="w-10 h-10 rounded-full border border-cyan-400/50 bg-cyan-500/10 hover:bg-cyan-500/25 flex items-center justify-center transition-all">
+                <i data-lucide="x" class="w-5 h-5 text-cyan-300"></i>
+            </button>
+        </div>
+
+        <!-- دائرة موجات الصوت النيونية -->
+        <div class="flex flex-col items-center text-center my-auto max-w-md w-full">
+            <div id="voiceWaveOrb" class="voice-listening relative w-44 h-44 sm:w-48 sm:h-48 rounded-full border-2 border-cyan-400 bg-cyan-500/10 shadow-[0_0_65px_rgba(0,240,255,0.4)] flex items-center justify-center mb-8">
+                <div class="absolute inset-3 rounded-full border border-dashed border-cyan-300/40 animate-spin" style="animation-duration: 18s;"></div>
+                <div class="flex items-center justify-center gap-2.5">
+                    <span class="voice-bar"></span>
+                    <span class="voice-bar"></span>
+                    <span class="voice-bar"></span>
+                    <span class="voice-bar"></span>
+                    <span class="voice-bar"></span>
+                    <span class="voice-bar"></span>
+                    <span class="voice-bar"></span>
+                </div>
+            </div>
+
+            <h3 id="voiceHeadline" class="text-xl sm:text-2xl font-extrabold text-cyan-300 neon-text-glow mb-2">أنا أستمع إليك الآن...</h3>
+            <p id="voiceTranscriptPreview" class="text-sm sm:text-base text-slate-200 min-h-[3.5rem] px-4 leading-relaxed">
+                "تحدث بوضوح وسأجيبك فوراً بالصوت والكتابة"
+            </p>
+        </div>
+
+        <!-- أزرار التحكم بالصوت -->
+        
+            
+                
+           
+
+            
+                
+                
+            
+        
+    </div>
+
+    <!-- إشعار منبثق -->
+    <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 neon-pill-badge px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-cyan-200 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300"></i>
+        <span id="toastText">تم التنفيذ</span>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. إعدادات Gemini API والمتغيرات الأساسية
+        // =====================================================================
+        const apiKey =AQAb8RN6IoYs-vPFSEjptZaMjEiCuW7BKtzExGXMria4YFSFu1mg
+        const GEMINI_MODEL = "gemini-1.5 -flash
+        const SYSTEM_PROMPT = "أنت 'Mr. Hassan'، مساعد ذكاء اصطناعي مستقبلي متطور تتحدث العربية بطلاقة، ذكاء، وود. قدم إجابات دقيقة، منظمة، ومفيدة. عند إرسال صورة، قم بتحليلها بعمق والإجابة عن استفسار المستخدم حولها.";
+        const ROBOT_AVATAR_STORAGE_KEY = 'mr_hassan_center_avatar_v1';
+
+        let chatHistory = [];
+        let isRequestPending = false;
+        let attachedImage = null; // { base64, mimeType, dataUrl }
+
+        // متغيرات الصوت
+        let isVoiceOpen = false;
+        let isMicMuted = false;
+        let speechRecognizer = null;
+
+        // =====================================================================
+        // 2. التهيئة عند تحميل الصفحة
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            setupMarkdown();
+            initHudParticles();
+            setupSpeechRecognition();
+            loadSavedRobotAvatar();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+
+        // =====================================================================
+        // 3. إدارة حفظ واسترجاع صورة الروبوت في المربع الأوسط
+        // =====================================================================
+        function loadSavedRobotAvatar() {
+            try {
+                const savedDataUrl = localStorage.getItem(ROBOT_AVATAR_STORAGE_KEY);
+                if (savedDataUrl) {
+                    applyRobotAvatar(savedDataUrl);
+                }
+            } catch (e) {
+                // تجاهل أخطاء التخزين المحلي بهدوء
+            }
+        }
+
+        function onRobotAvatarSelected(event) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صحيح');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 720;
+                    let w = img.width || 400;
+                    let h = img.height || 400;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                    applyRobotAvatar(compressedDataUrl);
+                    try {
+                        localStorage.setItem(ROBOT_AVATAR_STORAGE_KEY, compressedDataUrl);
+                        showToast('تم تثبيت صورة Mr. Hassan وحفظها بنجاح!');
+                    } catch (err) {
+                        showToast('تم عرض الصورة بنجاح');
+                    }
+                };
+                img.onerror = () => showToast('تعذر تحميل الصورة المختارة');
+                img.src = e.target.result;
+            };
+            reader.onerror = () => showToast('حدث خطأ أثناء قراءة الملف');
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function applyRobotAvatar(dataUrl) {
+            const customImg = document.getElementById('customRobotImg');
+            const defaultSvg = document.getElementById('defaultRobotSvg');
+            const resetBtn = document.getElementById('resetRobotAvatarBtn');
+
+            customImg.src = dataUrl;
+            customImg.classList.remove('hidden');
+            defaultSvg.classList.add('hidden');
+            resetBtn.classList.remove('hidden');
+        }
+
+        function resetRobotAvatar() {
+            const customImg = document.getElementById('customRobotImg');
+            const defaultSvg = document.getElementById('defaultRobotSvg');
+            const resetBtn = document.getElementById('resetRobotAvatarBtn');
+
+            customImg.src = '';
+            customImg.classList.add('hidden');
+            defaultSvg.classList.remove('hidden');
+            resetBtn.classList.add('hidden');
+
+            try {
+                localStorage.removeItem(ROBOT_AVATAR_STORAGE_KEY);
+            } catch (e) {}
+            showToast('تمت استعادة صورة الروبوت الافتراضية');
+        }
+
+        // =====================================================================
+        // 4. رسم جزيئات الهولوجرام في الخلفية
+        // =====================================================================
+        function initHudParticles() {
+            const canvas = document.getElementById('hudCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let particles = [];
+
+            function resize() {
+                canvas.width = Math.max(window.innerWidth, 320);
+                canvas.height = Math.max(window.innerHeight, 320);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < 40; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 0.8,
+                    vy: -(Math.random() * 0.35 + 0.12),
+                    alpha: Math.random() * 0.55 + 0.2
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let p of particles) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(0, 240, 255, ${p.alpha})`;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = '#00f0ff';
+                    ctx.fill();
+
+                    p.y += p.vy;
+                    if (p.y < 0) {
+                        p.y = canvas.height;
+                        p.x = Math.random() * canvas.width;
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // =====================================================================
+        // 5. إعداد Markdown وتلوين الأكواد البرمجية
+        // =====================================================================
+        function setupMarkdown() {
+            if (!window.marked) return;
+            const renderer = new marked.Renderer();
+            renderer.code = function(code, language) {
+                let codeStr = typeof code === 'object' && code !== null ? code.text : String(code || '');
+                let lang = typeof code === 'object' && code !== null ? code.lang : language;
+                const validLang = (lang && window.hljs && hljs.getLanguage(lang)) ? lang : 'plaintext';
+                let highlighted = escapeHtml(codeStr);
+
+                try {
+                    if (window.hljs) {
+                        highlighted = hljs.highlight(codeStr, { language: validLang }).value;
+                    }
+                } catch (e) {
+                    highlighted = escapeHtml(codeStr);
+                }
+
+                const encoded = encodeURIComponent(codeStr);
+                return `
+                    <div class="code-wrapper shadow-lg">
+                        <div class="flex items-center justify-between px-3.5 py-1.5 bg-cyan-950/70 border-b border-cyan-500/30 text-xs text-cyan-200">
+                            <span class="font-mono uppercase">${escapeHtml(validLang)}</span>
+                            <button type="button" onclick="copyCode(this, '${encoded}')" class="flex items-center gap-1 hover:text-white transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>نسخ</span>
+                            </button>
+                        </div>
+                        <pre><code class="hljs language-${escapeHtml(validLang)}">${highlighted}</code></pre>
+                    </div>
+                `;
+            };
+            marked.setOptions({ renderer, breaks: true, gfm: true });
+        }
+
+        // =====================================================================
+        // 6. إدارة الانتقال بين شاشة الترحيب والمحادثة النشطة
+        // =====================================================================
+        function switchToChatView() {
+            document.getElementById('heroHudOverlay').classList.add('hidden');
+            document.getElementById('activeChatWrapper').classList.remove('hidden');
+            const resetBtn = document.getElementById('resetChatBtn');
+            resetBtn.classList.remove('hidden');
+            resetBtn.classList.add('flex');
+        }
+
+        function resetToHero() {
+            if (isRequestPending) return;
+            chatHistory = [];
+            clearImage();
+            document.getElementById('chatMessages').innerHTML = '';
+            document.getElementById('activeChatWrapper').classList.add('hidden');
+            document.getElementById('heroHudOverlay').classList.remove('hidden');
+            const resetBtn = document.getElementById('resetChatBtn');
+            resetBtn.classList.add('hidden');
+            resetBtn.classList.remove('flex');
+            showToast('تمت العودة إلى الشاشة الرئيسية');
+        }
+
+        // =====================================================================
+        // 7. إدارة الصور المرفقة للمحادثة
+        // =====================================================================
+        function onImageSelected(event) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صحيح');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                const splitParts = String(dataUrl).split(',');
+                if (splitParts.length < 2) {
+                    showToast('تعذر تجهيز الصورة');
+                    return;
+                }
+                attachedImage = {
+                    base64: splitParts[1],
+                    mimeType: file.type,
+                    dataUrl: dataUrl
+                };
+                document.getElementById('previewImgTag').src = dataUrl;
+                document.getElementById('previewImgName').textContent = file.name;
+                document.getElementById('imagePreviewBar').classList.remove('hidden');
+                onTextareaInput();
+                document.getElementById('messageInput').focus();
+            };
+            reader.onerror = () => showToast('حدث خطأ أثناء قراءة الصورة');
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function clearImage() {
+            attachedImage = null;
+            document.getElementById('imagePreviewBar').classList.add('hidden');
+            document.getElementById('previewImgTag').src = '';
+            onTextareaInput();
+        }
+
+        // =====================================================================
+        // 8. الإدخال النصي وعرض الرسائل واستدعاء Gemini API
+        // =====================================================================
+        function onTextareaInput() {
+            const ta = document.getElementById('messageInput');
+            ta.style.height = 'auto';
+            ta.style.height = Math.min(ta.scrollHeight, 112) + 'px';
+
+            const canSend = (ta.value.trim().length > 0 || attachedImage !== null) && !isRequestPending;
+            document.getElementById('sendBtn').disabled = !canSend;
+        }
+
+        function onTextareaKeydown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!document.getElementById('sendBtn').disabled) {
+                    submitMessage(e);
+                }
+            }
+        }
+
+        function sendQuickPrompt(text) {
+            document.getElementById('messageInput').value = text;
+            onTextareaInput();
+            submitMessage(new Event('submit'));
+        }
+
+        function renderMessage(role, text, imageDataUrl = null) {
+            const container = document.getElementById('chatMessages');
+            const row = document.createElement('div');
+
+            if (role === 'user') {
+                row.className = 'flex items-start justify-start gap-3';
+                const imgHtml = imageDataUrl
+                    ? `<img src="${imageDataUrl}" alt="صورة مرفقة" class="w-44 h-44 object-cover rounded-2xl border border-cyan-400/70 mb-2.5 shadow-md">`
+                    : '';
+                const textHtml = text
+                    ? `<p class="text-sm sm:text-base text-white whitespace-pre-wrap leading-relaxed">${escapeHtml(text)}</p>`
+                    : `<p class="text-xs sm:text-sm text-cyan-200">حلل هذه الصورة</p>`;
+
+                row.innerHTML = `
+                    <div class="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="user" class="w-4 h-4 text-cyan-300"></i>
+                    </div>
+                    <div class="neon-card rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%] sm:max-w-[75%]">
+                        ${imgHtml}
+                        ${textHtml}
+                    </div>
+                `;
+            } else {
+                row.className = 'flex items-start justify-start gap-3';
+                const renderedMd = window.marked ? marked.parse(text) : `<p>${escapeHtml(text)}</p>`;
+                const encodedText = encodeURIComponent(text);
+
+                row.innerHTML = `
+                    <div class="w-9 h-9 rounded-full bg-cyan-500/25 border border-cyan-300 flex items-center justify-center shrink-0 mt-0.5 shadow-[0_0_12px_rgba(0,240,255,0.45)]">
+                        <i data-lucide="bot" class="w-4 h-4 text-cyan-200"></i>
+                    </div>
+                    <div class="flex-1 min-w-0 neon-capsule rounded-2xl rounded-tr-sm px-4 py-3.5">
+                        <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-cyan-500/20 text-xs text-cyan-300 font-bold">
+                            <span dir="ltr">Mr. Hassan</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="speakEncoded('${encodedText}')" class="flex items-center gap-1 hover:text-white transition-colors" title="استماع للرد">
+                                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                    <span>استماع</span>
+                                </button>
+                                <button type="button" onclick="copyRawText('${encodedText}')" class="flex items-center gap-1 hover:text-white transition-colors" title="نسخ الرد">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>نسخ</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="markdown-body text-sm sm:text-base text-slate-100">
+                            ${renderedMd}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.appendChild(row);
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            scrollChatBottom();
+        }
+
+        function addLoadingBubble() {
+            const container = document.getElementById('chatMessages');
+            const id = 'loader-' + Date.now();
+            const el = document.createElement('div');
+            el.id = id;
+            el.className = 'flex items-center gap-3';
+            el.innerHTML = `
+                <div class="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="bot" class="w-4 h-4 text-cyan-300"></i>
+                </div>
+                <div class="neon-capsule rounded-2xl px-4 py-3 flex items-center gap-2 text-xs sm:text-sm text-cyan-200">
+                    <span>Mr. Hassan يكتب الآن</span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 typing-dot"></span>
+                    </span>
+                </div>
+            `;
+            container.appendChild(el);
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            return id;
+        }
+
+        function removeLoadingBubble(id) {
+            const el = document.getElementById(id);
+            if (el && el.parentNode) {
+                el.parentNode.removeChild(el);
+            }
+        }
+
+        async function fetchGeminiReply(history) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+            const payload = {
+                systemInstruction: {
+                    parts: [{ text: SYSTEM_PROMPT }]
+                },
+                contents: history
+            };
+
+            const maxRetries = 3;
+            let delayMs = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const replyText = data?.candidates?.[0]?.content?.parts
+                        ?.map(part => part.text || '')
+                        .join('\n')
+                        .trim();
+
+                    if (replyText) {
+                        return replyText;
+                    }
+                    throw new Error('EMPTY_REPLY');
+                }
+
+                if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+                    await new Promise(resolve => setTimeout(resolve, delayMs));
+                    delayMs *= 2;
+                    continue;
+                }
+
+                throw new Error(`HTTP_${res.status}`);
+            }
+
+            throw new Error('RETRY_EXHAUSTED');
+        }
+
+        async function submitMessage(event, voiceText = null) {
+            if (event) event.preventDefault();
+            if (isRequestPending) return;
+
+            const ta = document.getElementById('messageInput');
+            const text = voiceText !== null ? voiceText : ta.value.trim();
+            const imageObj = attachedImage;
+
+            if (!text && !imageObj) return;
+
+            switchToChatView();
+
+            const parts = [];
+            const promptText = text || "قم بتحليل هذه الصورة وشرح كل ما يظهر فيها بالتفصيل.";
+            parts.push({ text: promptText });
+
+            if (imageObj) {
+                parts.push({
+                    inlineData: {
+                        mimeType: imageObj.mimeType,
+                        data: imageObj.base64
+                    }
+                });
+            }
+
+            const userTurn = { role: 'user', parts };
+            chatHistory.push(userTurn);
+            renderMessage('user', text, imageObj ? imageObj.dataUrl : null);
+
+            if (voiceText === null) {
+                ta.value = '';
+                ta.style.height = 'auto';
+            }
+            clearImage();
+
+            isRequestPending = true;
+            onTextareaInput();
+
+            const loaderId = addLoadingBubble();
+            scrollChatBottom();
+
+            try {
+                const reply = await fetchGeminiReply(chatHistory);
+                removeLoadingBubble(loaderId);
+
+                chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+                renderMessage('model', reply);
+
+                if (isVoiceOpen) {
+                    speakText(reply);
+                }
+            } catch (err) { 
+                removeLoadingBubble(loaderId);
+                chatHistory.pop();
+  alert(err);
+
+                renderMessage('model', fallbackMsg);
+                showToast('تعذر إكمال الطلب الآن');
+
+                if (isVoiceOpen && !isMicMuted) {
+                    setVoiceState('idle', 'تعذر الاتصال حالياً', 'حاول التحدث مرة أخرى بعد قليل');
+                }
+            } finally {
+                isRequestPending = false;
+                onTextareaInput();
+            }
+        }
+
+        // =====================================================================
+        // 9. التحدث الصوتي المباشر والقراءة الصوتية
+        // =====================================================================
+        function setupSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) return;
+
+            speechRecognizer = new SpeechRecognition();
+            speechRecognizer.lang = 'ar-SA';
+            speechRecognizer.interimResults = true;
+            speechRecognizer.maxAlternatives = 1;
+
+            speechRecognizer.onstart = () => {
+                if (isVoiceOpen && !isMicMuted && !isRequestPending) {
+                    setVoiceState('listening', 'أنا أستمع إليك الآن...', 'تحدث بصوت واضح...');
+                }
+            };
+
+            speechRecognizer.onresult = (event) => {
+                if (!isVoiceOpen || isMicMuted || isRequestPending) return;
+
+                let interimTranscript = '';
+                let finalTranscript = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript;
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+
+                if (interimTranscript) {
+                    setVoiceState('listening', 'جاري الاستماع...', interimTranscript);
+                }
+
+                if (finalTranscript.trim()) {
+                    const spoken = finalTranscript.trim();
+                    try { speechRecognizer.abort(); } catch (e) {}
+                    setVoiceState('thinking', 'جاري التفكير والرد...', spoken);
+                    submitMessage(null, spoken);
+                }
+            };
+
+            speechRecognizer.onerror = (e) => {
+                if (isVoiceOpen && !isMicMuted && e.error !== 'aborted' && !isRequestPending) {
+                    setVoiceState('idle', 'لم أسمع صوتاً، حاول مجدداً', 'تحدث الآن...');
+                    setTimeout(() => {
+                        if (isVoiceOpen && !isMicMuted && !isRequestPending) {
+                            try { speechRecognizer.start(); } catch (err) {}
+                        }
+                    }, 1200);
+                }
+            };
+
+            speechRecognizer.onend = () => {
+                if (isVoiceOpen && !isMicMuted && !isRequestPending && !window.speechSynthesis.speaking) {
+                    try { speechRecognizer.start(); } catch (err) {}
+                }
+            };
+        }
+
+        function openVoiceMode() {
+            const overlay = document.getElementById('voiceOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            isVoiceOpen = true;
+            isMicMuted = false;
+            updateMuteVisuals();
+
+            if (!speechRecognizer) {
+                setVoiceState('idle', 'المتصفح لا يدعم الإدخال الصوتي المباشر', 'يمكنك الكتابة أو استخدام متصفح يدعم التعرف على الصوت');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            try { speechRecognizer.start(); } catch (e) {}
+        }
+
+        function closeVoiceMode() {
+            const overlay = document.getElementById('voiceOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            isVoiceOpen = false;
+
+            if (speechRecognizer) {
+                try { speechRecognizer.abort(); } catch (e) {}
+            }
+            window.speechSynthesis.cancel();
+        }
+
+        function toggleMicMute() {
+            isMicMuted = !isMicMuted;
+            updateMuteVisuals();
+            if (isMicMuted) {
+                if (speechRecognizer) try { speechRecognizer.abort(); } catch (e) {}
+                setVoiceState('muted', 'الميكروفون مكتوم حالياً', 'اضغط على الميكروفون لإعادة التحدث');
+            } else {
+                window.speechSynthesis.cancel();
+                if (speechRecognizer) try { speechRecognizer.start(); } catch (e) {}
+            }
+        }
+
+        function updateMuteVisuals() {
+            const btn = document.getElementById('muteToggleBtn');
+            const icon = document.getElementById('micMuteIcon');
+            if (isMicMuted) {
+                btn.classList.add('border-red-400', 'bg-red-500/20');
+                icon.setAttribute('data-lucide', 'mic-off');
+            } else {
+                btn.classList.remove('border-red-400', 'bg-red-500/20');
+                icon.setAttribute('data-lucide', 'mic');
+            }
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function setVoiceState(mode, headline, subtext) {
+            const orb = document.getElementById('voiceWaveOrb');
+            document.getElementById('voiceHeadline').textContent = headline;
+            document.getElementById('voiceTranscriptPreview').textContent = subtext;
+
+            if (mode === 'listening' || mode === 'speaking' || mode === 'thinking') {
+                orb.classList.add('voice-listening');
+            } else {
+                orb.classList.remove('voice-listening');
+            }
+        }
+
+        function speakText(mdText) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const clean = String(mdText || '')
+                .replace(/```[\s\S]*?```/g, ' يوجد كود برمجي معروض على الشاشة. ')
+                .replace(/[#*_`>-]/g, '')
+                .trim();
+
+            if (!clean) return;
+
+            const utter = new SpeechSynthesisUtterance(clean);
+            utter.lang = 'ar-SA';
+            utter.rate = 1.05;
+
+            utter.onstart = () => {
+                if (speechRecognizer) try { speechRecognizer.abort(); } catch (e) {}
+                if (isVoiceOpen) {
+                    setVoiceState('speaking', 'Mr. Hassan يتحدث...', clean.slice(0, 140) + (clean.length > 140 ? '...' : ''));
+                }
+            };
+
+            utter.onend = () => {
+                if (isVoiceOpen && !isMicMuted) {
+                    setVoiceState('listening', 'أنا أستمع إليك الآن...', 'تحدث بصوت واضح...');
+                    try { speechRecognizer.start(); } catch (e) {}
+                }
+            };
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        function speakEncoded(encoded) {
+            speakText(decodeURIComponent(encoded));
+            showToast('جاري القراءة الصوتية...');
+        }
+
+        // =====================================================================
+        // 10. أدوات النسخ والإشعارات والتنسيق
+        // =====================================================================
+        function copyRawText(encoded) {
+            copyClipboard(decodeURIComponent(encoded));
+        }
+
+        function copyCode(btn, encoded) {
+            copyClipboard(decodeURIComponent(encoded));
+            const old = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-cyan-300"></i><span>تم النسخ</span>`;
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            setTimeout(() => {
+                btn.innerHTML = old;
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            }, 2000);
+        }
+
+        function copyClipboard(str) {
+            const el = document.createElement('textarea');
+            el.value = str;
+            el.style.position = 'fixed';
+            el.style.left = '-9999px';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم النسخ إلى الحافظة');
+            } catch (e) {
+                showToast('تعذر النسخ');
+            }
+            document.body.removeChild(el);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = msg;
+            box.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2400);
+        }
+
+        function scrollChatBottom() {
+            const wrap = document.getElementById('activeChatWrapper');
+            if (wrap) {
+                wrap.scrollTop = wrap.scrollHeight;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
