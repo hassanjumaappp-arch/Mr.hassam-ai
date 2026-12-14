@@ -1085,7 +1085,7 @@ body { padding-bottom: 80px; }
         }
 
         async function fetchGeminiReply(history) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=AQAb8RN6I2Y4mUs9ngfBOVF7qHeo0yg41l9K_h2wWR1gWvPklQ9g
             const payload = {
                 systemInstruction: {
                     parts: [{ text: SYSTEM_PROMPT }]
@@ -1099,7 +1099,7 @@ body { padding-bottom: 80px; }
             for (let attempt = 0; attempt <= maxRetries; attempt++) {
                 const res = await fetch(url, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json' }, 
                     body: JSON.stringify(payload)
                 });
 
